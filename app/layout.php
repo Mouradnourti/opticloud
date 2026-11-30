@@ -49,7 +49,7 @@ function layout_start($title, $active, $subtitle = '', $actions = '')
 <title><?php echo h($title); ?> · Opti Cloud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=2.1">
+<link rel="stylesheet" href="assets/app.css?v=2.3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='14' r='4'/%3E%3Ccircle cx='17' cy='14' r='4'/%3E%3Cpath d='M11 14c.7-.6 1.3-.6 2 0'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -111,7 +111,7 @@ function layout_end()
     </main>
   </div>
 </div>
-<script src="assets/app.js?v=2.1"></script>
+<script src="assets/app.js?v=2.3"></script>
 </body>
 </html>
 <?php

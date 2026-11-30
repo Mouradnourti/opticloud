@@ -10,13 +10,12 @@ layout_start('Ordonnances', 'prescriptions', count($rows) . ' ordonnances · ' .
 </div>
 <div class="card flush">
   <table class="table sortable" id="rx-table">
-    <thead><tr><th data-type="date">Date</th><th>Patient</th><th>Prescripteur</th><th>OD</th><th>OG</th><th>Addition</th><th>Correction</th><th>Validité</th><th></th></tr></thead>
+    <thead><tr><th data-type="date">Date</th><th>Patient</th><th>OD</th><th>OG</th><th>Addition</th><th>Correction</th><th>Validité</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($rows as $r): $s = rx_state($r['date_ordonnance']); ?>
       <tr class="rowlink" data-href="<?php echo h(url('patient', array('id' => $r['idpatient']))); ?>">
         <td data-sort="<?php echo h($r['date_ordonnance']); ?>"><?php echo fr_date($r['date_ordonnance']); ?></td>
-        <td><div class="who"><?php echo avatar($r['prenom'], $r['nom'], $r['sexe']); ?><strong><?php echo h($r['prenom'] . ' ' . $r['nom']); ?></strong></div></td>
-        <td><?php echo h($r['prescripteur']); ?></td>
+        <td><div class="who"><?php echo avatar($r['prenom'], $r['nom'], $r['sexe']); ?><div><strong><?php echo h($r['prenom'] . ' ' . $r['nom']); ?></strong><small><?php echo h($r['prescripteur']); ?></small></div></div></td>
         <td class="mono"><?php echo diopter($r['od_sphere']); ?><?php echo $r['od_cylindre'] ? ' (' . diopter($r['od_cylindre']) . ' à ' . (int)$r['od_axe'] . '°)' : ''; ?></td>
         <td class="mono"><?php echo diopter($r['og_sphere']); ?><?php echo $r['og_cylindre'] ? ' (' . diopter($r['og_cylindre']) . ' à ' . (int)$r['og_axe'] . '°)' : ''; ?></td>
         <td class="mono"><?php echo $r['od_addition'] ? diopter($r['od_addition']) : '—'; ?></td>
